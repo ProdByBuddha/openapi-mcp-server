@@ -2,6 +2,41 @@ Changelog
 
 All notable changes to this project will be documented in this file.
 
+Unreleased
+
+### Security
+- Credentials now reach only the service they belong to. Earlier versions added `N8N_API_KEY`, and in some cases `N8N_BEARER_TOKEN` or `N8N_BASIC_AUTH_USER`/`N8N_BASIC_AUTH_PASS`, to requests for every service. If you ran 1.8.1 or earlier with one of these set alongside other services, replace that credential.
+- `DEBUG_HTTP` logs now hide every header that carries a key, token, secret or cookie, not only two named ones.
+
+### Removed (breaking)
+- The n8n server (`examples/mcp-n8n-server.js`), workflow CLI (`examples/n8n-workflows-cli.js`), bundled spec, generated tools and config template, and the `mcp:n8n*` and `n8n:*` npm scripts.
+- The `N8N_*` environment variables no longer do anything.
+- The scheduled workflow that regenerated tools from an n8n API.
+
+### Changed
+- `npm start`, `npm run dev` and `npm run mcp:list-tools` use the generic OpenAPI server, so they need `OPENAPI_SPEC_FILE` or `OPENAPI_SPEC_URL`.
+- `npm test` needs no API address or key.
+
+### Migrating from the n8n server
+n8n still works like any other API with an OpenAPI spec. Add it to a multi-service config with its own `auth`:
+
+```json
+{
+  "services": [
+    {
+      "name": "n8n",
+      "type": "openapi",
+      "specFile": "./n8n-openapi.json",
+      "baseUrl": "https://n8n.example.com/api/v1",
+      "auth": { "kind": "header", "name": "X-N8N-API-KEY", "env": "N8N_API_KEY" },
+      "filters": { "includePathsRe": ["^/workflows", "^/executions"] }
+    }
+  ]
+}
+```
+
+Tool names change from `n8n.workflows.list` to the spec's own operation names. Use `filters` to limit what is exposed, in place of `N8N_MCP_ALLOWED_PATHS`.
+
 1.3.1 - 2025-08-20
 
 ### Added

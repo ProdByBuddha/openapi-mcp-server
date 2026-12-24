@@ -21,17 +21,11 @@ jobs:
       - name: Install deps
         run: npm install --ignore-scripts
 
-      - name: Run tests (E2E skips without secrets)
+      - name: Run tests
         run: npm test
-        env:
-          N8N_API_URL: ${{ secrets.N8N_API_URL }}
-          N8N_API_KEY: ${{ secrets.N8N_API_KEY }}
 
       - name: Coverage (c8)
         run: npx c8 -r text -r lcov node tests/run-all.js
-        env:
-          N8N_API_URL: ${{ secrets.N8N_API_URL }}
-          N8N_API_KEY: ${{ secrets.N8N_API_KEY }}
 
       - name: Upload coverage
         if: always()

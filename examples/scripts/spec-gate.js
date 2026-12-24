@@ -115,7 +115,7 @@ async function gateForSpec(spec, { runs, filters }){
   if (SwaggerParser) {
     await SwaggerParser.validate(spec);
   }
-  const baseUrl = (spec.servers && spec.servers[0] && spec.servers[0].url) || process.env.OPENAPI_BASE_URL || process.env.N8N_API_URL || 'http://localhost';
+  const baseUrl = (spec.servers && spec.servers[0] && spec.servers[0].url) || process.env.OPENAPI_BASE_URL || 'http://localhost';
   const tools = await generateMcpTools(spec, { baseUrl, httpRequest: mockRequester, filters });
   let total=0, passed=0, failed=0;
   for (const t of tools) {

@@ -1,9 +1,6 @@
 const { spawn, execSync } = require('child_process');
 
 async function runTest() { // Wrapped in an async function
-  // Unset N8N_API_KEY environment variable
-  delete process.env.N8N_API_KEY;
-
   // Install dependencies for the generated server
   try {
     console.log('Installing dependencies for generated-oauth2-server...');

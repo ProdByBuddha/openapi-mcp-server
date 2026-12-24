@@ -7,7 +7,7 @@ The OpenAPI MCP Server (@prodbybuddha/openapi-mcp-server) is a universal bridge 
 - **Key features and integrations**:
     - Dynamic tool generation from OpenAPI specs (URL or file) with real-time loading
     - Multi-service host mode serving tools from multiple APIs in a single process
-    - First-class integrations for n8n, Hostinger, Docker, Adobe PDF Services, and 15+ popular services
+    - First-class integrations for Hostinger, Docker, Adobe PDF Services, and 15+ popular services
     - SOAP/WSDL support (experimental) for legacy systems
     - Multiple transport modes: stdio (primary), HTTP, WebSocket, SSE
     - Built-in authentication handling (API keys, Bearer tokens, OAuth2, Basic auth)
@@ -39,7 +39,7 @@ The server implements the standard MCP protocol with these core methods:
 
 ### Tool Naming Convention
 Tools are namespaced by service to avoid collisions: `<service>.<toolName>`
-- Example: `n8n.workflows_getAll`, `hostinger.domains_getDomainListV1`, `docker.ps`
+- Example: `hostinger.domains_getDomainListV1`, `docker.ps`
 
 ### Usage Patterns and Examples
 1. **Initialize connection**:
@@ -72,8 +72,8 @@ Tools are namespaced by service to avoid collisions: `<service>.<toolName>`
      "id": "call-1",
      "method": "tools/call",
      "params": {
-       "name": "n8n.workflows_getAll",
-       "arguments": { "limit": 10, "active": true }
+       "name": "hostinger.domains_getDomainListV1",
+       "arguments": {}
      }
    }
    ```
@@ -95,11 +95,9 @@ The project follows a modular architecture with clear separation between core lo
 
 - **`examples/`**: Executable MCP servers and CLI utilities (ES modules)
   - `mcp-multi-host.js`: **Primary entry point** - multi-service host server
-  - `mcp-n8n-server.js`: Dedicated n8n integration server
   - `mcp-hostinger-server.js`: Dedicated Hostinger integration server
   - `mcp-docker-server.js`: Docker CLI and Engine API wrapper
   - `mcp-openapi-server.js`: Generic OpenAPI server (converted to ES modules)
-  - `n8n-workflows-cli.js`: n8n workflow management CLI
   - `scripts/`: Automation utilities (spec discovery, validation, merging, config templates)
     - `generate-openapi-mcp-tools.js`: CLI tool generator (ES modules)
     - `generate-config-templates.js`: Generate configuration templates for common use cases with validation scripts and migration guides
@@ -109,7 +107,7 @@ The project follows a modular architecture with clear separation between core lo
   - `config-templates/`: Generated configuration templates for common use cases
 
 - **`specs/`**: OpenAPI specification files
-  - Local specs for n8n, Hostinger, Adobe PDF Services, sample APIs
+  - Local specs for Hostinger, Adobe PDF Services, sample APIs
   - `adobe-pdf-services.yaml`: Comprehensive PDF processing operations (combine, OCR, protect, extract, document generation)
   - Used as input for tool generation and testing
 
@@ -129,7 +127,7 @@ The project follows a modular architecture with clear separation between core lo
   - `services.dynamic.json`: Production configuration with 15+ popular services
   - `services.example.json`: Template with all configuration options
 - **Configuration Templates**: `examples/config-templates/`
-  - Individual service templates (`n8n-service.json`, `hostinger-service.json`, `adobe_pdf-service.json`, `docker-service.json`)
+  - Individual service templates (`hostinger-service.json`, `adobe_pdf-service.json`, `docker-service.json`)
   - Multi-service template (`multi-service.json`)
   - Development and production templates (`development.json`, `production.json`)
   - Single service template (`single-service.json`)
@@ -141,7 +139,6 @@ The project follows a modular architecture with clear separation between core lo
 
 ### Key Entry Points and Scripts
 **Primary Operations**:
-- `npm run mcp:n8n`: n8n MCP server
 - `npm run mcp:hostinger`: Hostinger MCP server  
 - `npm run mcp:openapi`: Generic OpenAPI MCP server
 - `node examples/mcp-multi-host.js --config services.json`: Multi-service host
@@ -183,12 +180,6 @@ The server provides universal OpenAPI 3.x integration plus first-class support f
 
 ### First-Class Service Integrations
 
-#### n8n Workflow Automation
-- **Authentication**: `N8N_API_URL`, `N8N_API_KEY` (or `N8N_BEARER_TOKEN`, Basic auth)
-- **Features**: Workflow management, execution monitoring, credential handling
-- **Hardening**: `N8N_MCP_ALLOWED_METHODS`, `N8N_MCP_ALLOWED_PATHS`, rate limiting
-- **CLI Tools**: Workflow export/import, activation, bulk operations
-
 #### Hostinger Cloud Hosting
 - **Authentication**: `HOSTINGER_API_TOKEN`
 - **Features**: Domain management, VPS control, DNS configuration, billing
@@ -216,14 +207,14 @@ The server provides universal OpenAPI 3.x integration plus first-class support f
 - **Configuration**: JSON files with service definitions (`services.*.json`)
 - **Namespacing**: Tools prefixed with service name (`service.toolName`)
 - **Environment Expansion**: `${VAR}` placeholders in URLs and file paths
-- **Auth Per Service**: Individual authentication schemes per service
+- **Auth Per Service**: Individual authentication schemes per service; a service's credential is never sent to another
 - **Filtering**: Include/exclude operations by tags, paths, or regex patterns
 
 #### Pre-configured Service Ecosystem (services.dynamic.json)
-**16+ Popular Services Ready-to-Use**:
+**15 Popular Services Ready-to-Use**:
 - **Development**: GitHub, Slack, Notion, Docker
 - **Business**: Stripe, SendGrid, Airtable, Wix
-- **Infrastructure**: n8n, Hostinger
+- **Infrastructure**: Hostinger
 - **Document Processing**: Adobe PDF Services (combine, OCR, protect, extract, document generation), Proof.com signatures
 - **Shipping/Mail**: USPS, Lob, Unipile
 - **Government**: IRS MEF (tax filing)
@@ -255,7 +246,7 @@ The server provides universal OpenAPI 3.x integration plus first-class support f
 2. **Environment Configuration**:
    ```bash
    cp .env.example .env
-   # Configure service credentials (N8N_API_KEY, HOSTINGER_API_TOKEN, etc.)
+   # Configure service credentials (HOSTINGER_API_TOKEN, etc.)
    ```
 
 3. **Node.js Requirements**:
@@ -276,7 +267,6 @@ The server provides universal OpenAPI 3.x integration plus first-class support f
 #### Quick Start Testing
 ```bash
 # Test individual services
-N8N_API_KEY=xxx npm run mcp:n8n:once -- tools/list {}
 HOSTINGER_API_TOKEN=xxx npm run mcp:hostinger:once -- tools/list {}
 
 # Multi-service host
@@ -343,7 +333,8 @@ node examples/scripts/spec-gate.js --file spec.json --runs 5 --include-tags Doma
 ```
 
 #### Generated Server Testing
-- **Auto-generated unit tests**: Every OpenAPI tool gets a dry-run unit test
+- **Generated tools**: Every tool from the bundled specs gets a dry run with a mock requester
+- **Credential isolation**: Local stand-in APIs check that each service's key reaches only that service
 - **E2E integration tests**: Real API calls with configured credentials
 - **Generated server validation**: Full project scaffolds are tested for compilation and runtime
 
@@ -360,7 +351,7 @@ node examples/scripts/spec-gate.js --file spec.json --runs 5 --include-tags Doma
 
 #### CI/CD Integration
 - **GitHub Actions**: Automated testing and tool regeneration
-- **On-premise CI**: n8n workflow integration (see `docs/ONPREM-CI.md`)
+- **On-premise CI**: Docker image for your own runner (see `docs/ONPREM-CI.md`)
 - **Spec Gate Badge**: Public conformance status indicator
 
 ### Contribution Guidelines
@@ -384,7 +375,7 @@ For detailed contribution guidelines, see `CONTRIBUTING.md`.
 - **SOAP/WSDL Integration**: Experimental support for legacy SOAP services
 - **TypeScript Server Generation**: Complete TypeScript project scaffolding with type safety
 - **Auto-Discovery System**: Extract OpenAPI specs from documentation pages automatically
-- **Comprehensive Service Ecosystem**: 16+ pre-configured popular services in `services.dynamic.json`
+- **Comprehensive Service Ecosystem**: 15 pre-configured popular services in `services.dynamic.json`
 - **Adobe PDF Services Integration**: Full support for PDF processing operations (combine, OCR, protect, extract, document generation)
 - **Configuration Template System**: Comprehensive automated generation of configuration templates with validation scripts, migration guides, and schema generation from codebase analysis
 - **Enhanced Documentation**: Improved formatting and consistency across configuration files
@@ -413,4 +404,4 @@ For detailed contribution guidelines, see `CONTRIBUTING.md`.
 - **Extensible Plugin System**: Easy addition of new service integrations with comprehensive configuration management
 - **Production Ready**: Comprehensive testing, CI/CD, monitoring capabilities, and automated configuration template generation
 
-The project has evolved from a simple n8n integration to a comprehensive OpenAPI-to-MCP bridge supporting enterprise-grade deployments with multiple services, advanced security controls, and extensive customization options. Version 1.7.0 represents a mature, production-ready platform with comprehensive configuration management, automated template generation with robust validation, and a stable service ecosystem supporting 16+ popular APIs out of the box.
+The project has evolved from a single-service integration to a comprehensive OpenAPI-to-MCP bridge supporting enterprise-grade deployments with multiple services, advanced security controls, and extensive customization options. Version 1.7.0 represents a mature, production-ready platform with comprehensive configuration management, automated template generation with robust validation, and a stable service ecosystem supporting 15 popular APIs out of the box.

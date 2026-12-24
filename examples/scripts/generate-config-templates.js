@@ -28,17 +28,6 @@ const projectRoot = path.resolve(__dirname, '../..');
 
 // Service configurations for templates
 const SERVICE_CONFIGS = {
-  n8n: {
-    name: 'n8n',
-    description: 'n8n workflow automation platform',
-    requiredVars: ['N8N_API_KEY', 'N8N_API_URL'],
-    optionalVars: ['N8N_BEARER_TOKEN', 'N8N_BASIC_AUTH_USER', 'N8N_BASIC_AUTH_PASS'],
-    examples: {
-      N8N_API_KEY: 'n8n_api_1234567890abcdef',
-      N8N_API_URL: 'https://your-n8n-instance.com/api/v1',
-      N8N_BEARER_TOKEN: 'your_bearer_token_here'
-    }
-  },
   hostinger: {
     name: 'Hostinger',
     description: 'Hostinger cloud hosting and domain management',
@@ -184,14 +173,13 @@ class ConfigTemplateGenerator {
       "description": "Multi-service configuration template - supports multiple APIs",
       "services": [
         {
-          "name": "n8n",
+          "name": "example",
           "type": "openapi",
-          "specFile": "../specs/n8n-api.json",
-          "baseUrl": "${N8N_API_URL}",
+          "specUrl": "${EXAMPLE_SPEC_URL}",
+          "baseUrl": "${EXAMPLE_API_URL}",
           "auth": {
-            "kind": "header",
-            "name": "X-N8N-API-KEY",
-            "env": "N8N_API_KEY"
+            "kind": "bearer",
+            "env": "EXAMPLE_API_TOKEN"
           },
           "filters": {}
         },
@@ -213,7 +201,7 @@ class ConfigTemplateGenerator {
     await this.generateTemplateReadme('multi-service', {
       title: 'Multi-Service Configuration',
       description: 'Template for integrating multiple OpenAPI services',
-      envVars: ['N8N_API_KEY', 'N8N_API_URL', 'HOSTINGER_API_TOKEN'],
+      envVars: ['EXAMPLE_SPEC_URL', 'EXAMPLE_API_URL', 'EXAMPLE_API_TOKEN', 'HOSTINGER_API_TOKEN'],
       usage: 'node examples/mcp-multi-host.js --config examples/config-templates/multi-service.json'
     });
   }
@@ -259,14 +247,13 @@ class ConfigTemplateGenerator {
       "description": "Production configuration template - optimized for performance and security",
       "services": [
         {
-          "name": "n8n",
+          "name": "example",
           "type": "openapi",
-          "specFile": "../specs/n8n-api.json",
-          "baseUrl": "${N8N_API_URL}",
+          "specUrl": "${EXAMPLE_SPEC_URL}",
+          "baseUrl": "${EXAMPLE_API_URL}",
           "auth": {
-            "kind": "header",
-            "name": "X-N8N-API-KEY",
-            "env": "N8N_API_KEY"
+            "kind": "bearer",
+            "env": "EXAMPLE_API_TOKEN"
           },
           "filters": {
             "excludeOpsRe": [".*debug.*", ".*test.*"],
@@ -293,7 +280,7 @@ class ConfigTemplateGenerator {
     await this.generateTemplateReadme('production', {
       title: 'Production Configuration',
       description: 'Template optimized for production use with security and performance considerations',
-      envVars: ['N8N_API_KEY', 'N8N_API_URL', 'HOSTINGER_API_TOKEN', 'MCP_RATE_LIMIT=100'],
+      envVars: ['EXAMPLE_SPEC_URL', 'EXAMPLE_API_URL', 'EXAMPLE_API_TOKEN', 'HOSTINGER_API_TOKEN', 'MCP_RATE_LIMIT=100'],
       usage: 'node examples/mcp-multi-host.js --config examples/config-templates/production.json'
     });
   }
@@ -595,7 +582,7 @@ If you're currently using \`services.example.json\`, you can migrate to specific
    - Migrate each service individually
 
 3. **Service-Specific Migration**:
-   - Use service-specific templates (e.g., \`n8n-service.json\`, \`hostinger-service.json\`)
+   - Use service-specific templates (e.g., \`hostinger-service.json\`, \`docker-service.json\`)
    - These templates include optimized configurations for each service
 
 ### Migration Steps
@@ -632,8 +619,7 @@ nano my-services.json
 node examples/config-templates/validate-templates.js
 
 # Set up your environment
-export N8N_API_KEY="your_key_here"
-export N8N_API_URL="https://your-n8n.com/api/v1"
+export HOSTINGER_API_TOKEN="your_token_here"
 \`\`\`
 
 #### Step 5: Test the Configuration

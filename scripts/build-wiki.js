@@ -128,7 +128,6 @@ function main() {
     }
     sidebar += '\n## ⚡ Quick Commands\n\n';
     sidebar += '- OpenAPI Server: `npm run mcp:openapi`\n';
-    sidebar += '- n8n Server: `npm run mcp:n8n`\n';
     fs.writeFileSync(path.join(tmp, '_Sidebar.md'), sidebar);
     pages.push('_Sidebar.md');
 

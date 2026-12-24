@@ -1,6 +1,6 @@
-# n8n MCP Tools
+# MCP Tools
 
-Total tools: 95
+Total tools: 94
 
 ## Billing
 - billing_cancelSubscriptionV1 — Cancel subscription
@@ -103,6 +103,3 @@ Total tools: 95
 - VPS_updateFirewallRuleV1 — Update firewall rule
 - VPS_updatePostInstallScriptV1 — Update post-install script
 - VPS_updateProjectV1 — Update project
-
-## api
-- deleteCredential — Delete credential by ID

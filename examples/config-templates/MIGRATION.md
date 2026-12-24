@@ -17,7 +17,7 @@ If you're currently using `services.example.json`, you can migrate to specific t
    - Migrate each service individually
 
 3. **Service-Specific Migration**:
-   - Use service-specific templates (e.g., `n8n-service.json`, `hostinger-service.json`)
+   - Use service-specific templates (e.g., `hostinger-service.json`, `docker-service.json`)
    - These templates include optimized configurations for each service
 
 ### Migration Steps
@@ -54,8 +54,7 @@ nano my-services.json
 node examples/config-templates/validate-templates.js
 
 # Set up your environment
-export N8N_API_KEY="your_key_here"
-export N8N_API_URL="https://your-n8n.com/api/v1"
+export HOSTINGER_API_TOKEN="your_token_here"
 ```
 
 #### Step 5: Test the Configuration

@@ -63,14 +63,6 @@ for (const p of envCandidates) {
   }
 }
 
-// Ensure tools JSON exists; generate if env present
-const toolsJson = path.resolve(__dirname, '..', 'examples', 'generated', 'n8n-openapi-tools.json');
-if (!fs.existsSync(toolsJson) && process.env.N8N_API_URL && process.env.N8N_API_KEY) {
-  console.log('Generating tools JSON...');
-  const gen = spawnSync(process.execPath, [path.resolve(__dirname, '..', 'examples', 'scripts', 'generate-openapi-mcp-tools.js'), '--from-url', String(process.env.N8N_API_URL).replace(/\$/, '') + '/docs/swagger-ui-init.js', '--out', toolsJson], { stdio: 'inherit', env: process.env });
-  if (gen.status !== 0) process.exit(gen.status);
-}
-
 // Setup test servers dependencies
 const tmpDir = path.resolve(__dirname, 'tmp');
 if (fs.existsSync(tmpDir)) {
@@ -80,10 +72,6 @@ if (fs.existsSync(tmpDir)) {
   console.log('Installing test server dependencies in tests/tmp...');
   execSync('npm install', { cwd: tmpDir, stdio: 'inherit' });
 }
-
-// Generate unit tests from tools JSON (dry-run mode)
-const genUnit = spawnSync(process.execPath, [path.resolve(__dirname, 'generate-unit-tests.js')], { stdio: 'inherit', env: process.env });
-if (genUnit.status !== 0) process.exit(genUnit.status);
 
 function collectTests(startDir) {
   const out = [];
