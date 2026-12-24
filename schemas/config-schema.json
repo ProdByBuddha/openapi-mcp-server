@@ -27,7 +27,6 @@
           "default": [
             "configuration",
             "authentication",
-            "n8n",
             "docker",
             "endpoints",
             "security",
@@ -42,153 +41,6 @@
       "type": "object",
       "description": "Service-specific configuration schemas",
       "properties": {
-        "n8n": {
-          "type": "object",
-          "title": "n8n",
-          "description": "n8n workflow automation platform",
-          "properties": {
-            "required": {
-              "type": "object",
-              "title": "Required Configuration",
-              "properties": {
-                "N8N_API_KEY": {
-                  "type": "string",
-                  "title": "N8N_API_KEY",
-                  "description": "API key for service authentication (sensitive - do not log or expose)",
-                  "examples": [
-                    "your_n8n_api_key_here"
-                  ],
-                  "usage": {
-                    "files": [
-                      "lib/openapi-generator/index.js",
-                      "lib/openapi-generator/index.js",
-                      "examples/mcp-n8n-server.js",
-                      "examples/mcp-n8n-server.js",
-                      "examples/multi-host-README.md",
-                      "examples/n8n-workflows-cli.js",
-                      "examples/n8n-workflows-cli.js",
-                      "examples/scripts/generate-openapi-mcp-tools.js",
-                      "examples/scripts/generate-openapi-mcp-tools.js",
-                      "examples/scripts/test-oauth2.js",
-                      "examples/usage/n8n/automation-examples.md",
-                      "examples/usage/n8n/automation-examples.md",
-                      "tests/e2e.test.js",
-                      "tests/e2e.test.js",
-                      "tests/run-all.js"
-                    ],
-                    "occurrences": 15
-                  },
-                  "sensitive": true
-                },
-                "N8N_API_URL": {
-                  "type": "string",
-                  "title": "N8N_API_URL",
-                  "description": "Service endpoint URL",
-                  "format": "uri",
-                  "examples": [
-                    "https://your-n8n-instance.com/api/v1"
-                  ],
-                  "usage": {
-                    "files": [
-                      "examples/mcp-n8n-server.js",
-                      "examples/mcp-n8n-server.js",
-                      "examples/n8n-workflows-cli.js",
-                      "examples/scripts/generate-openapi-mcp-tools.js",
-                      "examples/scripts/generate-openapi-mcp-tools.js",
-                      "examples/scripts/generate-tool-schemas.js",
-                      "examples/scripts/spec-gate.js",
-                      "examples/usage/n8n/automation-examples.md",
-                      "examples/usage/n8n/automation-examples.md",
-                      "tests/e2e.test.js",
-                      "tests/e2e.test.js",
-                      "tests/run-all.js",
-                      "tests/run-all.js"
-                    ],
-                    "occurrences": 13
-                  }
-                }
-              },
-              "required": [
-                "N8N_API_KEY",
-                "N8N_API_URL"
-              ]
-            },
-            "optional": {
-              "type": "object",
-              "title": "Optional Configuration",
-              "properties": {
-                "N8N_BEARER_TOKEN": {
-                  "type": "string",
-                  "title": "N8N_BEARER_TOKEN",
-                  "description": "Bearer token for authorization (sensitive - do not log or expose)",
-                  "examples": [
-                    "your_n8n_bearer_token_here"
-                  ],
-                  "usage": {
-                    "files": [
-                      "lib/openapi-generator/index.js",
-                      "lib/openapi-generator/index.js",
-                      "examples/mcp-n8n-server.js",
-                      "examples/mcp-n8n-server.js",
-                      "examples/n8n-workflows-cli.js",
-                      "examples/n8n-workflows-cli.js",
-                      "tests/e2e.test.js"
-                    ],
-                    "occurrences": 7
-                  },
-                  "sensitive": true
-                },
-                "N8N_BASIC_AUTH_USER": {
-                  "type": "string",
-                  "title": "N8N_BASIC_AUTH_USER",
-                  "description": "basic auth user for n8n workflow automation platform (sensitive - do not log or expose)",
-                  "examples": [
-                    "your_n8n_basic_auth_user_here"
-                  ],
-                  "usage": {
-                    "files": [
-                      "lib/openapi-generator/index.js",
-                      "lib/openapi-generator/index.js",
-                      "examples/mcp-n8n-server.js",
-                      "examples/mcp-n8n-server.js",
-                      "examples/n8n-workflows-cli.js",
-                      "examples/n8n-workflows-cli.js"
-                    ],
-                    "occurrences": 6
-                  },
-                  "sensitive": true
-                },
-                "N8N_BASIC_AUTH_PASS": {
-                  "type": "string",
-                  "title": "N8N_BASIC_AUTH_PASS",
-                  "description": "basic auth pass for n8n workflow automation platform (sensitive - do not log or expose)",
-                  "examples": [
-                    "your_n8n_basic_auth_pass_here"
-                  ],
-                  "usage": {
-                    "files": [
-                      "lib/openapi-generator/index.js",
-                      "lib/openapi-generator/index.js",
-                      "examples/mcp-n8n-server.js",
-                      "examples/mcp-n8n-server.js",
-                      "examples/n8n-workflows-cli.js",
-                      "examples/n8n-workflows-cli.js"
-                    ],
-                    "occurrences": 6
-                  },
-                  "sensitive": true
-                }
-              }
-            }
-          },
-          "examples": [
-            {
-              "N8N_API_KEY": "n8n_api_1234567890abcdef",
-              "N8N_API_URL": "https://your-n8n-instance.com/api/v1",
-              "N8N_BEARER_TOKEN": "your_bearer_token_here"
-            }
-          ]
-        },
         "hostinger": {
           "type": "object",
           "title": "Hostinger",
@@ -381,10 +233,9 @@
                   ],
                   "usage": {
                     "files": [
-                      "examples/mcp-n8n-server.js",
                       "examples/mcp-openapi-server.js"
                     ],
-                    "occurrences": 2
+                    "occurrences": 1
                   }
                 }
               },
@@ -406,10 +257,9 @@
                   ],
                   "usage": {
                     "files": [
-                      "examples/mcp-n8n-server.js",
                       "examples/mcp-openapi-server.js"
                     ],
-                    "occurrences": 2
+                    "occurrences": 1
                   }
                 },
                 "OPENAPI_BASE_URL": {
@@ -422,7 +272,6 @@
                   ],
                   "usage": {
                     "files": [
-                      "examples/mcp-n8n-server.js",
                       "examples/mcp-openapi-server.js",
                       "examples/scripts/generate-openapi-mcp-tools.js",
                       "examples/scripts/generate-openapi-mcp-tools.js",
@@ -430,7 +279,7 @@
                       "tests/tmp/generated-hardening/tools.js",
                       "tests/tmp/generated-union/tools.js"
                     ],
-                    "occurrences": 7
+                    "occurrences": 6
                   }
                 },
                 "OPENAPI_API_KEY": {
@@ -567,96 +416,6 @@
             ],
             "occurrences": 7
           }
-        },
-        "N8N_API_KEY": {
-          "type": "string",
-          "title": "N8N_API_KEY",
-          "description": "API key for service authentication (sensitive - do not log or expose)",
-          "examples": [
-            "your_n8n_api_key_here"
-          ],
-          "usage": {
-            "files": [
-              "lib/openapi-generator/index.js",
-              "lib/openapi-generator/index.js",
-              "examples/mcp-n8n-server.js",
-              "examples/mcp-n8n-server.js",
-              "examples/multi-host-README.md",
-              "examples/n8n-workflows-cli.js",
-              "examples/n8n-workflows-cli.js",
-              "examples/scripts/generate-openapi-mcp-tools.js",
-              "examples/scripts/generate-openapi-mcp-tools.js",
-              "examples/scripts/test-oauth2.js",
-              "examples/usage/n8n/automation-examples.md",
-              "examples/usage/n8n/automation-examples.md",
-              "tests/e2e.test.js",
-              "tests/e2e.test.js",
-              "tests/run-all.js"
-            ],
-            "occurrences": 15
-          },
-          "sensitive": true
-        },
-        "N8N_BEARER_TOKEN": {
-          "type": "string",
-          "title": "N8N_BEARER_TOKEN",
-          "description": "Bearer token for authorization (sensitive - do not log or expose)",
-          "examples": [
-            "your_n8n_bearer_token_here"
-          ],
-          "usage": {
-            "files": [
-              "lib/openapi-generator/index.js",
-              "lib/openapi-generator/index.js",
-              "examples/mcp-n8n-server.js",
-              "examples/mcp-n8n-server.js",
-              "examples/n8n-workflows-cli.js",
-              "examples/n8n-workflows-cli.js",
-              "tests/e2e.test.js"
-            ],
-            "occurrences": 7
-          },
-          "sensitive": true
-        },
-        "N8N_BASIC_AUTH_USER": {
-          "type": "string",
-          "title": "N8N_BASIC_AUTH_USER",
-          "description": "basic auth user for n8n workflow automation platform (sensitive - do not log or expose)",
-          "examples": [
-            "your_n8n_basic_auth_user_here"
-          ],
-          "usage": {
-            "files": [
-              "lib/openapi-generator/index.js",
-              "lib/openapi-generator/index.js",
-              "examples/mcp-n8n-server.js",
-              "examples/mcp-n8n-server.js",
-              "examples/n8n-workflows-cli.js",
-              "examples/n8n-workflows-cli.js"
-            ],
-            "occurrences": 6
-          },
-          "sensitive": true
-        },
-        "N8N_BASIC_AUTH_PASS": {
-          "type": "string",
-          "title": "N8N_BASIC_AUTH_PASS",
-          "description": "basic auth pass for n8n workflow automation platform (sensitive - do not log or expose)",
-          "examples": [
-            "your_n8n_basic_auth_pass_here"
-          ],
-          "usage": {
-            "files": [
-              "lib/openapi-generator/index.js",
-              "lib/openapi-generator/index.js",
-              "examples/mcp-n8n-server.js",
-              "examples/mcp-n8n-server.js",
-              "examples/n8n-workflows-cli.js",
-              "examples/n8n-workflows-cli.js"
-            ],
-            "occurrences": 6
-          },
-          "sensitive": true
         },
         "DEBUG_DOCKER": {
           "type": "boolean",
@@ -944,162 +703,6 @@
             "occurrences": 1
           }
         },
-        "N8N_API_URL": {
-          "type": "string",
-          "title": "N8N_API_URL",
-          "description": "Service endpoint URL",
-          "format": "uri",
-          "examples": [
-            "https://your-n8n-instance.com/api/v1"
-          ],
-          "usage": {
-            "files": [
-              "examples/mcp-n8n-server.js",
-              "examples/mcp-n8n-server.js",
-              "examples/n8n-workflows-cli.js",
-              "examples/scripts/generate-openapi-mcp-tools.js",
-              "examples/scripts/generate-openapi-mcp-tools.js",
-              "examples/scripts/generate-tool-schemas.js",
-              "examples/scripts/spec-gate.js",
-              "examples/usage/n8n/automation-examples.md",
-              "examples/usage/n8n/automation-examples.md",
-              "tests/e2e.test.js",
-              "tests/e2e.test.js",
-              "tests/run-all.js",
-              "tests/run-all.js"
-            ],
-            "occurrences": 13
-          }
-        },
-        "N8N_MCP_DRY_RUN": {
-          "type": "array",
-          "title": "N8N_MCP_DRY_RUN",
-          "description": "mcp dry run for n8n workflow automation platform",
-          "examples": [
-            "example_value"
-          ],
-          "usage": {
-            "files": [
-              "examples/mcp-n8n-server.js"
-            ],
-            "occurrences": 1
-          }
-        },
-        "N8N_MCP_ALLOWED_METHODS": {
-          "type": "array",
-          "title": "N8N_MCP_ALLOWED_METHODS",
-          "description": "Allowed items list",
-          "examples": [
-            "example_value"
-          ],
-          "usage": {
-            "files": [
-              "examples/mcp-n8n-server.js"
-            ],
-            "occurrences": 1
-          }
-        },
-        "N8N_MCP_ALLOWED_PATHS": {
-          "type": "integer",
-          "title": "N8N_MCP_ALLOWED_PATHS",
-          "description": "File or directory path",
-          "examples": [
-            "/path/to/file",
-            "./config/file.json"
-          ],
-          "usage": {
-            "files": [
-              "examples/mcp-n8n-server.js"
-            ],
-            "occurrences": 1
-          }
-        },
-        "N8N_MCP_RATE_LIMIT": {
-          "type": "integer",
-          "title": "N8N_MCP_RATE_LIMIT",
-          "description": "Rate limit or item limit",
-          "examples": [
-            100,
-            1000,
-            10000
-          ],
-          "usage": {
-            "files": [
-              "examples/mcp-n8n-server.js"
-            ],
-            "occurrences": 1
-          }
-        },
-        "N8N_MCP_RATE_WINDOW_MS": {
-          "type": "integer",
-          "title": "N8N_MCP_RATE_WINDOW_MS",
-          "description": "mcp rate window ms for n8n workflow automation platform",
-          "examples": [
-            "example_value"
-          ],
-          "usage": {
-            "files": [
-              "examples/mcp-n8n-server.js"
-            ],
-            "occurrences": 1
-          }
-        },
-        "N8N_MCP_LOG_FILE": {
-          "type": "integer",
-          "title": "N8N_MCP_LOG_FILE",
-          "description": "File path",
-          "examples": [
-            "example_value"
-          ],
-          "usage": {
-            "files": [
-              "examples/mcp-n8n-server.js"
-            ],
-            "occurrences": 1
-          }
-        },
-        "N8N_MCP_LOG_MAX_SIZE": {
-          "type": "integer",
-          "title": "N8N_MCP_LOG_MAX_SIZE",
-          "description": "mcp log max size for n8n workflow automation platform",
-          "examples": [
-            "example_value"
-          ],
-          "usage": {
-            "files": [
-              "examples/mcp-n8n-server.js"
-            ],
-            "occurrences": 1
-          }
-        },
-        "N8N_MCP_LOG_MAX_FILES": {
-          "type": "integer",
-          "title": "N8N_MCP_LOG_MAX_FILES",
-          "description": "File path",
-          "examples": [
-            "example_value"
-          ],
-          "usage": {
-            "files": [
-              "examples/mcp-n8n-server.js"
-            ],
-            "occurrences": 1
-          }
-        },
-        "N8N_MCP_LOG_FORMAT": {
-          "type": "integer",
-          "title": "N8N_MCP_LOG_FORMAT",
-          "description": "mcp log format for n8n workflow automation platform",
-          "examples": [
-            "example_value"
-          ],
-          "usage": {
-            "files": [
-              "examples/mcp-n8n-server.js"
-            ],
-            "occurrences": 1
-          }
-        },
         "OPENAPI_SPEC_FILE": {
           "type": "string",
           "title": "OPENAPI_SPEC_FILE",
@@ -1110,10 +713,9 @@
           ],
           "usage": {
             "files": [
-              "examples/mcp-n8n-server.js",
               "examples/mcp-openapi-server.js"
             ],
-            "occurrences": 2
+            "occurrences": 1
           }
         },
         "OPENAPI_SPEC_URL": {
@@ -1126,10 +728,9 @@
           ],
           "usage": {
             "files": [
-              "examples/mcp-n8n-server.js",
               "examples/mcp-openapi-server.js"
             ],
-            "occurrences": 2
+            "occurrences": 1
           }
         },
         "OPENAPI_BASE_URL": {
@@ -1142,7 +743,6 @@
           ],
           "usage": {
             "files": [
-              "examples/mcp-n8n-server.js",
               "examples/mcp-openapi-server.js",
               "examples/scripts/generate-openapi-mcp-tools.js",
               "examples/scripts/generate-openapi-mcp-tools.js",
@@ -1150,7 +750,7 @@
               "tests/tmp/generated-hardening/tools.js",
               "tests/tmp/generated-union/tools.js"
             ],
-            "occurrences": 7
+            "occurrences": 6
           }
         },
         "OPENAPI_MCP_ALLOWED_METHODS": {
@@ -1387,37 +987,6 @@
           },
           "sensitive": true
         },
-        "N8N_URL": {
-          "type": "string",
-          "title": "N8N_URL",
-          "description": "Service endpoint URL",
-          "format": "uri",
-          "examples": [
-            "https://api.example.com",
-            "http://localhost:3000"
-          ],
-          "usage": {
-            "files": [
-              "tests/e2e.test.js"
-            ],
-            "occurrences": 1
-          }
-        },
-        "N8N_TOKEN": {
-          "type": "string",
-          "title": "N8N_TOKEN",
-          "description": "token for n8n workflow automation platform (sensitive - do not log or expose)",
-          "examples": [
-            "your_n8n_token_here"
-          ],
-          "usage": {
-            "files": [
-              "tests/e2e.test.js"
-            ],
-            "occurrences": 1
-          },
-          "sensitive": true
-        },
         "UNIPILE_ACCOUNT_ID": {
           "type": "string",
           "title": "UNIPILE_ACCOUNT_ID",
@@ -1542,22 +1111,6 @@
                 "occurrences": 1
               }
             },
-            "N8N_MCP_RATE_LIMIT": {
-              "type": "integer",
-              "title": "N8N_MCP_RATE_LIMIT",
-              "description": "Rate limit or item limit",
-              "examples": [
-                100,
-                1000,
-                10000
-              ],
-              "usage": {
-                "files": [
-                  "examples/mcp-n8n-server.js"
-                ],
-                "occurrences": 1
-              }
-            },
             "OPENAPI_MCP_RATE_LIMIT": {
               "type": "integer",
               "title": "OPENAPI_MCP_RATE_LIMIT",
@@ -1583,56 +1136,6 @@
           "title": "Authentication Variables",
           "description": "Environment variables related to authentication",
           "properties": {
-            "N8N_API_KEY": {
-              "type": "string",
-              "title": "N8N_API_KEY",
-              "description": "API key for service authentication (sensitive - do not log or expose)",
-              "examples": [
-                "your_n8n_api_key_here"
-              ],
-              "usage": {
-                "files": [
-                  "lib/openapi-generator/index.js",
-                  "lib/openapi-generator/index.js",
-                  "examples/mcp-n8n-server.js",
-                  "examples/mcp-n8n-server.js",
-                  "examples/multi-host-README.md",
-                  "examples/n8n-workflows-cli.js",
-                  "examples/n8n-workflows-cli.js",
-                  "examples/scripts/generate-openapi-mcp-tools.js",
-                  "examples/scripts/generate-openapi-mcp-tools.js",
-                  "examples/scripts/test-oauth2.js",
-                  "examples/usage/n8n/automation-examples.md",
-                  "examples/usage/n8n/automation-examples.md",
-                  "tests/e2e.test.js",
-                  "tests/e2e.test.js",
-                  "tests/run-all.js"
-                ],
-                "occurrences": 15
-              },
-              "sensitive": true
-            },
-            "N8N_BEARER_TOKEN": {
-              "type": "string",
-              "title": "N8N_BEARER_TOKEN",
-              "description": "Bearer token for authorization (sensitive - do not log or expose)",
-              "examples": [
-                "your_n8n_bearer_token_here"
-              ],
-              "usage": {
-                "files": [
-                  "lib/openapi-generator/index.js",
-                  "lib/openapi-generator/index.js",
-                  "examples/mcp-n8n-server.js",
-                  "examples/mcp-n8n-server.js",
-                  "examples/n8n-workflows-cli.js",
-                  "examples/n8n-workflows-cli.js",
-                  "tests/e2e.test.js"
-                ],
-                "occurrences": 7
-              },
-              "sensitive": true
-            },
             "OPENAPI_API_KEY": {
               "type": "string",
               "title": "OPENAPI_API_KEY",
@@ -1676,124 +1179,6 @@
                   "examples/usage/adobe_pdf/automation-examples.md"
                 ],
                 "occurrences": 2
-              },
-              "sensitive": true
-            }
-          }
-        },
-        "n8n": {
-          "type": "object",
-          "title": "N8n Variables",
-          "description": "Environment variables related to n8n",
-          "properties": {
-            "N8N_BASIC_AUTH_USER": {
-              "type": "string",
-              "title": "N8N_BASIC_AUTH_USER",
-              "description": "basic auth user for n8n workflow automation platform (sensitive - do not log or expose)",
-              "examples": [
-                "your_n8n_basic_auth_user_here"
-              ],
-              "usage": {
-                "files": [
-                  "lib/openapi-generator/index.js",
-                  "lib/openapi-generator/index.js",
-                  "examples/mcp-n8n-server.js",
-                  "examples/mcp-n8n-server.js",
-                  "examples/n8n-workflows-cli.js",
-                  "examples/n8n-workflows-cli.js"
-                ],
-                "occurrences": 6
-              },
-              "sensitive": true
-            },
-            "N8N_BASIC_AUTH_PASS": {
-              "type": "string",
-              "title": "N8N_BASIC_AUTH_PASS",
-              "description": "basic auth pass for n8n workflow automation platform (sensitive - do not log or expose)",
-              "examples": [
-                "your_n8n_basic_auth_pass_here"
-              ],
-              "usage": {
-                "files": [
-                  "lib/openapi-generator/index.js",
-                  "lib/openapi-generator/index.js",
-                  "examples/mcp-n8n-server.js",
-                  "examples/mcp-n8n-server.js",
-                  "examples/n8n-workflows-cli.js",
-                  "examples/n8n-workflows-cli.js"
-                ],
-                "occurrences": 6
-              },
-              "sensitive": true
-            },
-            "N8N_MCP_DRY_RUN": {
-              "type": "array",
-              "title": "N8N_MCP_DRY_RUN",
-              "description": "mcp dry run for n8n workflow automation platform",
-              "examples": [
-                "example_value"
-              ],
-              "usage": {
-                "files": [
-                  "examples/mcp-n8n-server.js"
-                ],
-                "occurrences": 1
-              }
-            },
-            "N8N_MCP_RATE_WINDOW_MS": {
-              "type": "integer",
-              "title": "N8N_MCP_RATE_WINDOW_MS",
-              "description": "mcp rate window ms for n8n workflow automation platform",
-              "examples": [
-                "example_value"
-              ],
-              "usage": {
-                "files": [
-                  "examples/mcp-n8n-server.js"
-                ],
-                "occurrences": 1
-              }
-            },
-            "N8N_MCP_LOG_MAX_SIZE": {
-              "type": "integer",
-              "title": "N8N_MCP_LOG_MAX_SIZE",
-              "description": "mcp log max size for n8n workflow automation platform",
-              "examples": [
-                "example_value"
-              ],
-              "usage": {
-                "files": [
-                  "examples/mcp-n8n-server.js"
-                ],
-                "occurrences": 1
-              }
-            },
-            "N8N_MCP_LOG_FORMAT": {
-              "type": "integer",
-              "title": "N8N_MCP_LOG_FORMAT",
-              "description": "mcp log format for n8n workflow automation platform",
-              "examples": [
-                "example_value"
-              ],
-              "usage": {
-                "files": [
-                  "examples/mcp-n8n-server.js"
-                ],
-                "occurrences": 1
-              }
-            },
-            "N8N_TOKEN": {
-              "type": "string",
-              "title": "N8N_TOKEN",
-              "description": "token for n8n workflow automation platform (sensitive - do not log or expose)",
-              "examples": [
-                "your_n8n_token_here"
-              ],
-              "usage": {
-                "files": [
-                  "tests/e2e.test.js"
-                ],
-                "occurrences": 1
               },
               "sensitive": true
             }
@@ -2069,33 +1454,6 @@
                 "occurrences": 1
               }
             },
-            "N8N_API_URL": {
-              "type": "string",
-              "title": "N8N_API_URL",
-              "description": "Service endpoint URL",
-              "format": "uri",
-              "examples": [
-                "https://your-n8n-instance.com/api/v1"
-              ],
-              "usage": {
-                "files": [
-                  "examples/mcp-n8n-server.js",
-                  "examples/mcp-n8n-server.js",
-                  "examples/n8n-workflows-cli.js",
-                  "examples/scripts/generate-openapi-mcp-tools.js",
-                  "examples/scripts/generate-openapi-mcp-tools.js",
-                  "examples/scripts/generate-tool-schemas.js",
-                  "examples/scripts/spec-gate.js",
-                  "examples/usage/n8n/automation-examples.md",
-                  "examples/usage/n8n/automation-examples.md",
-                  "tests/e2e.test.js",
-                  "tests/e2e.test.js",
-                  "tests/run-all.js",
-                  "tests/run-all.js"
-                ],
-                "occurrences": 13
-              }
-            },
             "OPENAPI_SPEC_URL": {
               "type": "string",
               "title": "OPENAPI_SPEC_URL",
@@ -2106,10 +1464,9 @@
               ],
               "usage": {
                 "files": [
-                  "examples/mcp-n8n-server.js",
                   "examples/mcp-openapi-server.js"
                 ],
-                "occurrences": 2
+                "occurrences": 1
               }
             },
             "OPENAPI_BASE_URL": {
@@ -2122,7 +1479,6 @@
               ],
               "usage": {
                 "files": [
-                  "examples/mcp-n8n-server.js",
                   "examples/mcp-openapi-server.js",
                   "examples/scripts/generate-openapi-mcp-tools.js",
                   "examples/scripts/generate-openapi-mcp-tools.js",
@@ -2130,23 +1486,7 @@
                   "tests/tmp/generated-hardening/tools.js",
                   "tests/tmp/generated-union/tools.js"
                 ],
-                "occurrences": 7
-              }
-            },
-            "N8N_URL": {
-              "type": "string",
-              "title": "N8N_URL",
-              "description": "Service endpoint URL",
-              "format": "uri",
-              "examples": [
-                "https://api.example.com",
-                "http://localhost:3000"
-              ],
-              "usage": {
-                "files": [
-                  "tests/e2e.test.js"
-                ],
-                "occurrences": 1
+                "occurrences": 6
               }
             },
             "HOST": {
@@ -2186,20 +1526,6 @@
                 "occurrences": 1
               }
             },
-            "N8N_MCP_ALLOWED_METHODS": {
-              "type": "array",
-              "title": "N8N_MCP_ALLOWED_METHODS",
-              "description": "Allowed items list",
-              "examples": [
-                "example_value"
-              ],
-              "usage": {
-                "files": [
-                  "examples/mcp-n8n-server.js"
-                ],
-                "occurrences": 1
-              }
-            },
             "OPENAPI_MCP_ALLOWED_METHODS": {
               "type": "array",
               "title": "OPENAPI_MCP_ALLOWED_METHODS",
@@ -2224,49 +1550,6 @@
           "title": "Files Variables",
           "description": "Environment variables related to files",
           "properties": {
-            "N8N_MCP_ALLOWED_PATHS": {
-              "type": "integer",
-              "title": "N8N_MCP_ALLOWED_PATHS",
-              "description": "File or directory path",
-              "examples": [
-                "/path/to/file",
-                "./config/file.json"
-              ],
-              "usage": {
-                "files": [
-                  "examples/mcp-n8n-server.js"
-                ],
-                "occurrences": 1
-              }
-            },
-            "N8N_MCP_LOG_FILE": {
-              "type": "integer",
-              "title": "N8N_MCP_LOG_FILE",
-              "description": "File path",
-              "examples": [
-                "example_value"
-              ],
-              "usage": {
-                "files": [
-                  "examples/mcp-n8n-server.js"
-                ],
-                "occurrences": 1
-              }
-            },
-            "N8N_MCP_LOG_MAX_FILES": {
-              "type": "integer",
-              "title": "N8N_MCP_LOG_MAX_FILES",
-              "description": "File path",
-              "examples": [
-                "example_value"
-              ],
-              "usage": {
-                "files": [
-                  "examples/mcp-n8n-server.js"
-                ],
-                "occurrences": 1
-              }
-            },
             "OPENAPI_SPEC_FILE": {
               "type": "string",
               "title": "OPENAPI_SPEC_FILE",
@@ -2277,10 +1560,9 @@
               ],
               "usage": {
                 "files": [
-                  "examples/mcp-n8n-server.js",
                   "examples/mcp-openapi-server.js"
                 ],
-                "occurrences": 2
+                "occurrences": 1
               }
             },
             "OPENAPI_MCP_ALLOWED_PATHS": {

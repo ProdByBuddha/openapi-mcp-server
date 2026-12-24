@@ -3,12 +3,11 @@
 [![npm version](https://img.shields.io/npm/v/@prodbybuddha/openapi-mcp-server?logo=npm&color=cb0000)](https://www.npmjs.com/package/@prodbybuddha/openapi-mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/ProdByBuddha/openapi-mcp-server?sort=semver)](https://github.com/ProdByBuddha/openapi-mcp-server/releases)
-[![Spec Gate](https://img.shields.io/endpoint?url=https://n8n.readmyfineprint.com/webhook/spec-gate-badge)](#spec-gate-conformance--fuzz)
 
-Generic OpenAPI → MCP tool server with first‑class Docker, n8n & Hostinger integrations. It can:
+Generic OpenAPI → MCP tool server with first‑class Docker & Hostinger integrations. It can:
 - Load any OpenAPI 3.x spec and generate MCP tools on the fly
 - Expose tools over stdio (initialize, tools/list, tools/call)
-- Provide built‑in servers with convenience methods and workflow CLI
+- Provide built‑in servers with convenience methods
 
 ## ☁️ Control Your Cloud Infrastructure
 
@@ -61,12 +60,10 @@ Supporters can either read `donate.json` directly or run:
 - From npm (use inside your project):
   - `npm install @prodbybuddha/openapi-mcp-server`
   - Generic server: `OPENAPI_SPEC_URL='https://api.example.com/openapi.json' node node_modules/@prodbybuddha/openapi-mcp-server/examples/mcp-openapi-server.js`
-  - n8n server: `N8N_API_URL='https://your-n8n/api/v1' N8N_API_KEY='<key>' node node_modules/@prodbybuddha/openapi-mcp-server/examples/mcp-n8n-server.js`
 
 - From source (clone/fork):
   - `npm install`
   - Generic server: `OPENAPI_SPEC_URL='https://api.example.com/openapi.json' npm run mcp:openapi`
-  - n8n server: `N8N_API_URL='https://your-n8n/api/v1' N8N_API_KEY='<key>' npm run mcp:n8n`
 
 ## Generator API
 
@@ -74,7 +71,7 @@ The OpenAPI→MCP tool generator is bundled in this package and exposed via a su
 Use it programmatically or via the example CLI to pre‑generate tools JSON.
 
 - Programmatic: `const { generateMcpTools } = require('@prodbybuddha/openapi-mcp-server/lib/openapi-generator');`
-- CLI: `node examples/generate-openapi-mcp-tools.js --from-url <specUrl> --out examples/generated/n8n-openapi-tools.json`
+- CLI: `node examples/scripts/generate-openapi-mcp-tools.js --from-url <specUrl> --out examples/generated/openapi-tools.json`
 
 The server can also load OpenAPI specs dynamically on startup via env vars
 (`OPENAPI_SPEC_FILE` or `OPENAPI_SPEC_URL`) without pre‑generation.
@@ -117,12 +114,14 @@ const tools = await generateMcpTools(spec, {
 });
 ```
 
+Credentials are only ever added by a service's own handler or tool arguments; the generator reads none from the environment, so one service's key can't reach another.
+
 Each handler receives `{ def, headers, query, args }`. Set headers/query as needed. Default handlers cover `apiKey`, `http: bearer/basic`, and `oauth2: clientCredentials`.
 
 ## Generate Tools (recommended)
 
-- From URL (OpenAPI via Swagger UI):
-  - `N8N_API_KEY='<key>' npm run mcp:gen -- --from-url https://your-n8n/api/v1/docs/swagger-ui-init.js`
+- From URL (JSON, YAML or a Swagger UI init script):
+  - `npm run mcp:gen -- --from-url https://api.example.com/openapi.json`
 - From file (if you have a JSON spec):
   - `npm run mcp:gen -- --from-file path/to/openapi.json`
 - Build index (pretty list):
@@ -155,7 +154,7 @@ Optionally override the base URL used by generated tools:
 
 - `OPENAPI_BASE_URL=https://api.example.com/v1`
 
-If neither env is set, the server will fall back to loading `examples/generated/n8n-openapi-tools.json` when present.
+One of the two is required.
 
 ## Generic OpenAPI Server
 
@@ -224,7 +223,7 @@ Tip: Run `npm run mcp:hostinger:once -- tools/list {}` to see all tool names and
 - Official TypeScript SDK: https://github.com/hostinger/api-typescript-sdk (npm: `hostinger-api-sdk`)
 
 This project focuses on:
-- Aggregation and consistency across multiple providers (e.g., Hostinger + n8n + other OpenAPI specs) with one MCP host.
+- Aggregation and consistency across multiple providers (e.g., Hostinger + other OpenAPI specs) with one MCP host.
 - Dynamic generation from OpenAPI, hardening controls, and transport options.
 - Optional use of vendor SDKs when available for a superior developer experience.
 
@@ -272,15 +271,16 @@ Example:
 ## Configuration
 
 Set environment variables directly or via `.env` (see `.env.example`):
-- `N8N_API_URL`: Base API URL ending with `/api/v1`
-- `N8N_API_KEY`: API key sent as `X-N8N-API-KEY`
-- Optional: `N8N_BEARER_TOKEN`, `N8N_BASIC_AUTH_USER/PASS`
+- One API: `OPENAPI_SPEC_URL` or `OPENAPI_SPEC_FILE`, plus the auth helpers above if the API needs a credential
+- Hostinger: `HOSTINGER_API_TOKEN`
+- Several APIs: name one variable per service in the config's `auth.env` (see [Multi-Service Host](#multi-service-host-one-process-n1-services))
 
 ## Tests
 
-- End-to-end: `N8N_API_URL=... N8N_API_KEY=... npm test`
-  - Generates tools, calls the MCP server over stdio, and asserts workflows can be listed.
-- Auto-generated unit tests: The test runner creates a dry-run unit test for every OpenAPI tool and executes it (no network).
+- Run everything: `npm test`. No API address or key is needed.
+- Credential isolation: runs the servers against local stand-in APIs with made-up keys and checks that each key reaches only its own service.
+- Generated tools: dry-runs every tool from the bundled specs with a mock requester.
+- Live Docker and Hostinger tests are skipped unless you configure those services.
 
 ## Spec Gate (Conformance + Fuzz)
 
@@ -307,26 +307,9 @@ Convenience scripts:
 ## CI (optional)
 
 The repo includes sample GitHub Actions workflows (in `.github/workflows/`):
-- `CI`: installs deps and runs tests. E2E runs only if repo secrets are configured.
-- `Update Generated MCP Tools`: regenerates OpenAPI tools on a schedule or manual dispatch.
+- `CI`: installs deps and runs tests. It needs no secrets.
 
-For on‑prem CI with n8n workers, see `docs/ONPREM-CI.md`.
-
-Tip: In your fork, set `N8N_API_URL` and `N8N_API_KEY` repository secrets to enable E2E in CI and auto‑update the generated tools.
-
-## CLI (Workflows)
-
-- List: `npm run n8n:list`
-- Export: `npm run n8n:export -- --id <id> --out backups/workflows/<name>.json`
-- Update: `npm run n8n:update -- --id <id> --file backups/workflows/<name>.json`
-
-## Hardening
-
-Environment variables to restrict behavior:
-- `N8N_MCP_ALLOWED_METHODS=GET,POST` — Allowed HTTP methods
-- `N8N_MCP_ALLOWED_PATHS=/workflows*,/executions*` — Allowed path patterns
-- `N8N_MCP_RATE_LIMIT=120 N8N_MCP_RATE_WINDOW_MS=60000` — Basic rate limiting
-- Logging (optional): `N8N_MCP_LOG_FILE=./logs/mcp-n8n.log`
+To run the checks on your own machine, see `docs/ONPREM-CI.md`.
 
 ## Security & Distribution
 
@@ -343,45 +326,6 @@ Created by Billy Coleman III.
 - License: MIT. See `LICENSE` and `NOTICE` for attribution guidance.
 - Authorship: Original work by Billy Coleman III; evolved by community contributions.
 
-## Auto-Update MCP Tools (CI)
-
-This repo includes a workflow that regenerates the MCP tool registry from your n8n API’s OpenAPI spec and commits changes automatically.
-- Triggers: manual dispatch or scheduled (daily at 03:00 UTC)
-- What it does: fetches the spec from `${N8N_API_URL}/docs/swagger-ui-init.js`, regenerates `examples/generated/n8n-openapi-tools.json` and `examples/generated/TOOLS.md`, validates load.
-
-## Hardening Options
-
-You can restrict and rate-limit what the MCP server can call against your n8n API using environment variables:
-
-- `N8N_MCP_DISABLE_GENERIC`:
-  - Disables the generic `n8n.request` tool entirely when set to `1`/`true`.
-  - Only generated/allowlisted tools remain available.
-- `N8N_MCP_ALLOWED_METHODS`:
-  - Comma-separated HTTP methods allowed (default: `GET,POST,PUT,PATCH,DELETE`).
-  - Example: `N8N_MCP_ALLOWED_METHODS=GET,POST`.
-- `N8N_MCP_ALLOWED_PATHS`:
-  - Comma-separated path patterns (supports `*`) relative to `N8N_API_URL` base path.
-  - Examples: `N8N_MCP_ALLOWED_PATHS=/workflows*,/executions*` (allows workflows/executions)
-  - Default: `*` (allow all paths under the configured API origin).
-- `N8N_MCP_RATE_LIMIT` and `N8N_MCP_RATE_WINDOW_MS`:
-  - Basic rate limiting per process (default: `60` calls per `60000` ms).
-  - Example: `N8N_MCP_RATE_LIMIT=30 N8N_MCP_RATE_WINDOW_MS=60000`.
-
-These checks apply to all tools, including the OpenAPI-generated ones. Requests use the pinned origin from `N8N_API_URL` and do not accept arbitrary URLs.
-
-### Audit Logging
-
-Enable minimal, safe audit logs (method, path, status, duration; no bodies or headers):
-
-- `N8N_MCP_LOG_FILE`: path to a writable log file enables logging (e.g., `./logs/mcp-n8n.log`).
-- `N8N_MCP_LOG_MAX_SIZE`: rotate when file exceeds this many bytes (default: `1048576`).
-- `N8N_MCP_LOG_MAX_FILES`: keep at most N rotated files (default: `5`).
-- `N8N_MCP_LOG_FORMAT`: `json` (default) or `tsv`.
-
-Example:
-
-`N8N_MCP_LOG_FILE=./logs/mcp-n8n.log N8N_MCP_LOG_MAX_SIZE=1048576 N8N_MCP_LOG_MAX_FILES=7 npm run mcp:n8n`
-
 ## Multi-Service Host (one process, N+1 services)
 
 - Run: `node examples/mcp-multi-host.js --config ./services.json`
@@ -390,7 +334,6 @@ Example:
 ```
 {
   "services": [
-    { "name": "n8n", "type": "openapi", "specUrl": "https://your-n8n/api/v1/docs/swagger-ui-init.js", "baseUrl": "https://your-n8n/api/v1", "auth": { "kind": "header", "name": "X-N8N-API-KEY", "env": "N8N_API_KEY" } },
     { "name": "hostinger", "type": "openapi", "specFile": "./examples/specs/hostinger-api.json", "baseUrl": "https://developers.hostinger.com", "auth": { "kind": "bearer", "env": "HOSTINGER_API_TOKEN" } },
     { "name": "third", "type": "openapi", "specUrl": "https://api.example.com/openapi.json", "baseUrl": "https://api.example.com/v1", "auth": { "kind": "bearer", "env": "THIRD_TOKEN" } }
   ]
@@ -398,6 +341,7 @@ Example:
 ```
 
 - Tools are namespaced as `<service>.<toolName>` to avoid collisions.
+- Each `auth.env` value is sent only to that service's `baseUrl`.
 - The host scales to as many services as you configure (bounded by compute). Hardening envs apply globally.
 
 ### Quick Links

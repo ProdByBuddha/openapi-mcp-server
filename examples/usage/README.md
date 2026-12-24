@@ -6,20 +6,6 @@ This directory contains comprehensive usage examples for MCP tools across differ
 
 ## Services
 
-### n8n
-
-n8n workflow automation platform
-
-**Category:** workflow-automation  
-**Tools:** 40  
-**Authentication:** apikey
-
-**Available Examples:**
-- [Basic Usage](./n8n/basic-examples.md) - Simple, single-tool usage examples (beginner)
-- [Workflow Integration](./n8n/workflow-examples.md) - Multi-step workflows using multiple tools (intermediate)
-- [Advanced Integration](./n8n/advanced-examples.md) - Complex scenarios with error handling and optimization (advanced)
-- [Automation Scripts](./n8n/automation-examples.md) - Complete automation workflows (expert)
-
 ### hostinger
 
 Hostinger cloud hosting and domain management

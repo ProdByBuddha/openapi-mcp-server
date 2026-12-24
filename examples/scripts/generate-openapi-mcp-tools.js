@@ -4,15 +4,18 @@
  * server can load offline.
  *
  * - Input: --from-url <url> or --from-file <path>
- * - Output: --out <path> (default: examples/generated/n8n-openapi-tools.json)
+ * - Output: --out <path> (default: examples/generated/openapi-tools.json)
  */
 
 import fs from 'fs';
 import path from 'path';
 import https from 'https';
 import http from 'http';
+import { fileURLToPath } from 'url';
 import { generateMcpTools } from '../../lib/openapi-generator/index.js';
 import { generateMcpServer } from '../../lib/openapi-generator/server-generator.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 function parseArgs(argv) {
   const out = { _: [] };
@@ -57,12 +60,10 @@ function httpGet(urlString, headers = {}) {
 }
 
 async function loadSpecFromUrl(url) {
-  const headers = {};
-  if (process.env.N8N_API_KEY) headers['X-N8N-API-KEY'] = process.env.N8N_API_KEY;
   if (/^(1|true|yes)$/i.test(String(process.env.DEBUG_HTTP || ''))) {
     console.log(`[gen] Fetching spec: ${url}`);
   }
-  const res = await httpGet(url, headers);
+  const res = await httpGet(url);
   if (res.status < 200 || res.status >= 300) throw new Error(`Fetch failed: HTTP ${res.status}`);
   // Try JSON
   try { return JSON.parse(res.body); } catch (_) {}
@@ -140,14 +141,14 @@ async function main() {
 
   if (args['generate-server']) {
     const outputDir = args['generate-server'];
-    const baseUrl = args.baseUrl || process.env.OPENAPI_BASE_URL || process.env.N8N_API_URL || (spec.servers && spec.servers[0] && spec.servers[0].url) || undefined;
+    const baseUrl = args.baseUrl || process.env.OPENAPI_BASE_URL || (spec.servers && spec.servers[0] && spec.servers[0].url) || undefined;
     await generateMcpServer(spec, outputDir, { baseUrl, filters, typescript: args.ts === 'true' || args.ts === '1' });
     console.log(`MCP server generated in ${outputDir}`);
     return;
   }
 
-  const outPath = args.out || path.resolve(__dirname, 'generated', 'n8n-openapi-tools.json');
-  const baseUrl = args.baseUrl || process.env.OPENAPI_BASE_URL || process.env.N8N_API_URL || undefined;
+  const outPath = args.out || path.resolve(__dirname, '..', 'generated', 'openapi-tools.json');
+  const baseUrl = args.baseUrl || process.env.OPENAPI_BASE_URL || undefined;
   const tools = await generateMcpTools(spec, { baseUrl, filters });
   writeOut(outPath, tools);
   console.log(`Generated ${tools.length} tools -> ${outPath}`);

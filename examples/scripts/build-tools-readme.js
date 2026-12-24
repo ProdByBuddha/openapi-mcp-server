@@ -1,11 +1,14 @@
 /*
  * Build a TOOLS.md from generated MCP tools JSON
- * Usage: node examples/build-tools-readme.js [pathToJson] [outPath]
- * Defaults: examples/generated/n8n-openapi-tools.json -> examples/generated/TOOLS.md
+ * Usage: node examples/scripts/build-tools-readme.js [pathToJson] [outPath]
+ * Defaults: examples/generated/hostinger-openapi-tools.json -> examples/generated/TOOLS.md
  */
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 function loadTools(jsonPath) {
   const raw = fs.readFileSync(jsonPath, 'utf8');
@@ -19,18 +22,9 @@ function groupByTag(tools) {
     const name = t.name || '';
     let tag = 'api'; // Default tag
 
-    // Try to extract tag from n8n-style names
-    const n8nParts = String(name).split('.');
-    if (n8nParts.length >= 3 && n8nParts[0] === 'n8n') {
-      tag = n8nParts[2];
-    } else {
-      // Try to extract tag from Hostinger/Docker-style names
-      const hostingerParts = String(name).split('_');
-      if (hostingerParts.length >= 2) {
-        // Take the first part and capitalize it
-        tag = hostingerParts[0].charAt(0).toUpperCase() + hostingerParts[0].slice(1);
-      }
-    }
+    // Names look like <tag>_<operation>: take the first part and capitalize it
+    const parts = String(name).split('_');
+    if (parts.length >= 2) tag = parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
 
     if (!groups.has(tag)) groups.set(tag, []);
     groups.get(tag).push(t);
@@ -45,7 +39,7 @@ function buildMarkdown(tools) {
   const total = tools.length;
   const groups = groupByTag(tools);
   const lines = [];
-  lines.push('# n8n MCP Tools');
+  lines.push('# MCP Tools');
   lines.push('');
   lines.push(`Total tools: ${total}`);
   lines.push('');
@@ -63,17 +57,10 @@ function buildMarkdown(tools) {
 }
 
 function main() {
-  const n8nToolsPath = path.resolve(__dirname, 'generated', 'n8n-openapi-tools.json');
-  const hostingerToolsPath = path.resolve(__dirname, 'generated', 'hostinger-openapi-tools.json');
-  const outPath = process.argv[3] || path.resolve(__dirname, 'generated', 'TOOLS.md');
-
-  let allTools = [];
-  if (fs.existsSync(n8nToolsPath)) {
-    allTools = allTools.concat(loadTools(n8nToolsPath));
-  }
-  if (fs.existsSync(hostingerToolsPath)) {
-    allTools = allTools.concat(loadTools(hostingerToolsPath));
-  }
+  const generatedDir = path.resolve(__dirname, '..', 'generated');
+  const toolsPath = process.argv[2] || path.join(generatedDir, 'hostinger-openapi-tools.json');
+  const outPath = process.argv[3] || path.join(generatedDir, 'TOOLS.md');
+  const allTools = loadTools(toolsPath);
 
   const md = buildMarkdown(allTools);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });

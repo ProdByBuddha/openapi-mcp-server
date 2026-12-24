@@ -34,14 +34,14 @@ See `examples/services.example.json`. Each service:
 
 - Production (stricter, safer defaults):
   - `OPENAPI_MCP_ALLOWED_METHODS=GET,POST`
-  - `OPENAPI_MCP_ALLOWED_PATHS=/workflows*,/executions*,/api/*` (tighten for your APIs)
+  - `OPENAPI_MCP_ALLOWED_PATHS=/api/*` (tighten for your APIs)
   - `OPENAPI_MCP_RATE_LIMIT=60 OPENAPI_MCP_RATE_BURST=30 OPENAPI_MCP_RATE_WINDOW_MS=60000`
   - `OPENAPI_MCP_CONCURRENCY=8 OPENAPI_MCP_CONCURRENCY_PER_PATH=4`
   - No `DEBUG_HTTP` (omit or set to `0`)
 
 ## Dev tips
 - Use `nodemon` for reload: `npx nodemon examples/mcp-multi-host.js -- --config ./examples/services.example.json`
-- Keep secrets in `.env` and export as needed (`N8N_API_KEY`, `HOSTINGER_API_TOKEN`, etc.)
+- Keep secrets in `.env` and export as needed (`HOSTINGER_API_TOKEN`, etc.)
 
 ## Cursor/Kiro MCP config snippet (stdio)
 
@@ -53,7 +53,6 @@ See `examples/services.example.json`. Each service:
       "command": "node",
       "args": ["examples/mcp-multi-host.js", "--config", "examples/services.example.json"],
       "env": {
-        "N8N_API_KEY": "${env:N8N_API_KEY}",
         "HOSTINGER_API_TOKEN": "${env:HOSTINGER_API_TOKEN}"
       }
     }

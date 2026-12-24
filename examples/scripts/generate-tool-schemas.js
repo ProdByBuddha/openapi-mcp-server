@@ -4,7 +4,7 @@
  * Tool Schema Generator
  * 
  * Extracts and formats MCP tool schemas from existing implementations.
- * Generates JSON schemas for all available tools (n8n, Hostinger, Docker, generic OpenAPI).
+ * Generates JSON schemas for all available tools (Hostinger, Docker, generic OpenAPI).
  * Creates validation functions to ensure schema accuracy.
  * 
  * Usage:
@@ -29,13 +29,6 @@ const projectRoot = path.resolve(__dirname, '../..');
 
 // Service configurations for schema generation
 const SERVICE_CONFIGS = {
-  n8n: {
-    name: 'n8n',
-    description: 'n8n workflow automation platform',
-    specFile: 'specs/n8n-openapi.yaml',
-    envVars: ['N8N_API_KEY', 'N8N_API_URL'],
-    category: 'workflow-automation'
-  },
   hostinger: {
     name: 'hostinger',
     description: 'Hostinger cloud hosting and domain management',
@@ -352,7 +345,7 @@ class ToolSchemaGenerator {
       if (props.bearerToken || props.Authorization) {
         security.schemes.push('bearer');
       }
-      if (props['X-API-KEY'] || props['X-N8N-API-KEY']) {
+      if (props['X-API-KEY']) {
         security.schemes.push('apikey');
       }
       if (props.username && props.password) {
@@ -363,9 +356,6 @@ class ToolSchemaGenerator {
     // Default based on service
     if (security.schemes.length === 0) {
       switch (serviceName) {
-        case 'n8n':
-          security.schemes.push('apikey');
-          break;
         case 'hostinger':
           security.schemes.push('bearer');
           break;
@@ -522,8 +512,6 @@ node examples/mcp-multi-host.js --config services.json`;
 
   getBaseUrl(serviceName) {
     switch (serviceName) {
-      case 'n8n':
-        return process.env.N8N_API_URL || 'http://localhost:5678/api/v1';
       case 'hostinger':
         return 'https://api.hostinger.com';
       case 'adobe_pdf':
@@ -540,10 +528,6 @@ node examples/mcp-multi-host.js --config services.json`;
         return {
           excludeTags: ['internal', 'deprecated']
         };
-      case 'n8n':
-        return {
-          includeTags: ['workflows', 'credentials', 'executions']
-        };
       default:
         return {};
     }
@@ -551,8 +535,6 @@ node examples/mcp-multi-host.js --config services.json`;
 
   getAuthType(serviceName) {
     switch (serviceName) {
-      case 'n8n':
-        return 'apikey';
       case 'hostinger':
       case 'adobe_pdf':
         return 'bearer';

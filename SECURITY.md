@@ -14,7 +14,6 @@ The latest `master` branch is supported. Please update to the latest version bef
 
 - Do not commit secrets. Use environment variables via `.env` (see `.env.example`).
 - Rotate short-lived API keys after testing. Revoke leaked keys immediately.
-- Prefer `X-N8N-API-KEY` over Bearer if your deployment requires it.
 - Avoid disabling TLS verification (`NODE_TLS_REJECT_UNAUTHORIZED=0`) except in ephemeral dev setups.
 
 ## Secure Defaults
@@ -26,5 +25,5 @@ The latest `master` branch is supported. Please update to the latest version bef
 ## Additional Guidance
 
 - Review Docker Compose files before deploying to production.
-- Restrict n8n API exposure behind auth and TLS.
+- Put the APIs you connect behind auth and TLS.
 - Use role-based API keys where possible; limit scope and lifetime.

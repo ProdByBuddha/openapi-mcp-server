@@ -8,7 +8,7 @@ set -e
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MCP_CONFIG_FILE="$HOME/.kiro/settings/mcp.json"
 
-echo "🚀 Setting up MCP server for n8n OpenAPI tools..."
+echo "🚀 Setting up MCP server for OpenAPI tools..."
 
 # Create .kiro settings directory if it doesn't exist
 mkdir -p "$(dirname "$MCP_CONFIG_FILE")"

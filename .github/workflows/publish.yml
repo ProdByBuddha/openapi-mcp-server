@@ -29,9 +29,6 @@ jobs:
 
       - name: Run tests
         run: npm test
-        env:
-          N8N_API_URL: ${{ secrets.N8N_API_URL }}
-          N8N_API_KEY: ${{ secrets.N8N_API_KEY }}
 
       - name: Publish
         env:

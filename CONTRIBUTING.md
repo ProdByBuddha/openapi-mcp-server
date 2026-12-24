@@ -6,9 +6,9 @@ Local development
 
 - Node.js 18+ recommended
 - Install deps: `npm install`
-- Run tests: `N8N_API_URL='<base>/api/v1' N8N_API_KEY='<key>' npm test`
-  - If env vars are not set, E2E is skipped; unit tests still run in dry-run mode.
-- Start MCP server: `N8N_API_URL='<base>/api/v1' N8N_API_KEY='<key>' npm run mcp:n8n`
+- Run tests: `npm test`
+  - No API address or key is needed. Live Docker and Hostinger tests are skipped unless you configure them.
+- Start MCP server: `OPENAPI_SPEC_FILE=specs/sample-openapi.json npm run mcp:openapi`
 
 Code style
 

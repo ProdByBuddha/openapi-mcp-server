@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
  * Multi-service MCP Host (stdio)
- * Loads N+1 services (Hostinger, n8n, arbitrary OpenAPI) into one process.
+ * Loads N+1 services (Hostinger, arbitrary OpenAPI) into one process.
  *
  * Usage:
  *   node examples/mcp-multi-host.js --config ./services.json
@@ -9,7 +9,6 @@
  * services.json example:
  * {
  *   "services": [
- *     { "name": "n8n", "type": "openapi", "specUrl": "https://your-n8n/api/v1/docs/swagger-ui-init.js", "baseUrl": "https://your-n8n/api/v1", "auth": { "kind": "header", "name": "X-N8N-API-KEY", "env": "N8N_API_KEY" } },
  *     { "name": "hostinger", "type": "openapi", "specFile": "./hostinger-api.json", "baseUrl": "https://developers.hostinger.com", "auth": { "kind": "bearer", "env": "HOSTINGER_API_TOKEN" } },
  *     { "name": "third", "type": "openapi", "specUrl": "https://api.example.com/openapi.json", "baseUrl": "https://api.example.com/v1", "auth": { "kind": "bearer", "env": "THIRD_TOKEN" } }
  *   ]

@@ -3,14 +3,13 @@
   "description": "Multi-service configuration template - supports multiple APIs",
   "services": [
     {
-      "name": "n8n",
+      "name": "example",
       "type": "openapi",
-      "specFile": "../specs/n8n-api.json",
-      "baseUrl": "${N8N_API_URL}",
+      "specUrl": "${EXAMPLE_SPEC_URL}",
+      "baseUrl": "${EXAMPLE_API_URL}",
       "auth": {
-        "kind": "header",
-        "name": "X-N8N-API-KEY",
-        "env": "N8N_API_KEY"
+        "kind": "bearer",
+        "env": "EXAMPLE_API_TOKEN"
       },
       "filters": {}
     },

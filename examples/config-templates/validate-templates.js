@@ -14,24 +14,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const SERVICE_CONFIGS = {
-  "n8n": {
-    "name": "n8n",
-    "description": "n8n workflow automation platform",
-    "requiredVars": [
-      "N8N_API_KEY",
-      "N8N_API_URL"
-    ],
-    "optionalVars": [
-      "N8N_BEARER_TOKEN",
-      "N8N_BASIC_AUTH_USER",
-      "N8N_BASIC_AUTH_PASS"
-    ],
-    "examples": {
-      "N8N_API_KEY": "n8n_api_1234567890abcdef",
-      "N8N_API_URL": "https://your-n8n-instance.com/api/v1",
-      "N8N_BEARER_TOKEN": "your_bearer_token_here"
-    }
-  },
   "hostinger": {
     "name": "Hostinger",
     "description": "Hostinger cloud hosting and domain management",

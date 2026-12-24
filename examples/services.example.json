@@ -1,22 +1,6 @@
 {
   "services": [
     {
-      "name": "n8n",
-      "type": "openapi",
-      "specFile": "../specs/n8n-api.json",
-      "baseUrl": "https://your-n8n/api/v1",
-      "auth": {
-        "kind": "header",
-        "name": "X-N8N-API-KEY",
-        "env": "N8N_API_KEY"
-      },
-      "filters": {
-        "includeTagsRe": [
-          "Workflows|Executions"
-        ]
-      }
-    },
-    {
       "name": "hostinger",
       "type": "openapi",
       "specFile": "./examples/specs/hostinger-api.json",
